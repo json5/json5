@@ -169,6 +169,40 @@ test('parse errors: throws on unterminated strings', () => {
         lineNumber: 1,
         columnNumber: 2,
     })
+
+    throwsWith(() => JSON5.parse('"abc'), {
+        message: /^JSON5: invalid end of input/,
+        lineNumber: 1,
+        columnNumber: 5,
+    })
+})
+
+test('parse errors: reports positions after string contents', () => {
+    throwsWith(() => JSON5.parse('"ab\'c\\td"!'), {
+        message: /^JSON5: invalid character '!'/,
+        lineNumber: 1,
+        columnNumber: 10,
+    })
+
+    throwsWith(() => JSON5.parse('"a\u{1F600}b"!'), {
+        message: /^JSON5: invalid character '!'/,
+        lineNumber: 1,
+        columnNumber: 7,
+    })
+
+    for (const newline of ['\u2028', '\u2029']) {
+        throwsWith(() => JSON5.parse(`"a${newline}bc${newline}${newline}d"!`), {
+            message: /^JSON5: invalid character '!'/,
+            lineNumber: 4,
+            columnNumber: 3,
+        })
+    }
+
+    throwsWith(() => JSON5.parse('"ab\\\ncd"!'), {
+        message: /^JSON5: invalid character '!'/,
+        lineNumber: 2,
+        columnNumber: 4,
+    })
 })
 
 test('parse errors: throws on invalid identifier start characters in property names', () => {

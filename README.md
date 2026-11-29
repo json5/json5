@@ -150,6 +150,8 @@ transformation on the resulting object before it is returned.
 ```js
 JSON5.parse(text)
 JSON5.parse(text, reviver)
+JSON5.parse(text, reviver, options)
+JSON5.parse(text, options)
 ```
 
 #### Parameters
@@ -159,6 +161,15 @@ JSON5.parse(text, reviver)
   key, the value, and a context object. For primitive values that the reviver
   has not modified, `context.source` is the value's source text. Objects and
   arrays always get an empty context.
+- `options`: An object with the following properties:
+  - `bigint`: If `true`, integer literals (decimal or hexadecimal, without a
+    fraction or exponent) outside the safe integer range
+    (`Number.MIN_SAFE_INTEGER` to `Number.MAX_SAFE_INTEGER`) are returned as
+    `BigInt` values instead of losing precision as numbers. All other numeric
+    literals are returned as numbers. If not provided or `null`, defaults to
+    `false`. Any other non-boolean value throws a `TypeError`. `stringify`
+    throws on `BigInt` values, so use a replacer to serialize them, for example
+    `(key, value) => typeof value === 'bigint' ? String(value) : value`.
 
 #### Return value
 The object corresponding to the given JSON5 text.

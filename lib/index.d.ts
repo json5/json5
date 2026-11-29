@@ -1,12 +1,12 @@
 export type ParseOptions = {
-    /**
-     * When true, integer literals (decimal or hexadecimal, without a fraction or
-     * exponent) outside the safe integer range (`Number.MIN_SAFE_INTEGER` to
-     * `Number.MAX_SAFE_INTEGER`) are returned as `BigInt` values instead of
-     * losing precision as numbers. Defaults to false.
-     */
-    bigint?: boolean | null
-}
+  /**
+   * When true, integer literals (decimal or hexadecimal, without a fraction or
+   * exponent) outside the safe integer range (`Number.MIN_SAFE_INTEGER` to
+   * `Number.MAX_SAFE_INTEGER`) are returned as `BigInt` values instead of
+   * losing precision as numbers. Defaults to false.
+   */
+  bigint?: boolean | null;
+};
 
 /**
  * Parses a JSON5 string, constructing the JavaScript value or object described
@@ -18,10 +18,10 @@ export type ParseOptions = {
  * @param options Parse options.
  */
 export function parse<T = any>(
-    text: string,
-    reviver?: ((this: any, key: string, value: any) => any) | null,
-    options?: ParseOptions | null,
-): T
+  text: string,
+  reviver?: ((this: any, key: string, value: any) => any) | null,
+  options?: ParseOptions | null,
+): T;
 
 /**
  * Parses a JSON5 string, constructing the JavaScript value or object described
@@ -30,16 +30,14 @@ export function parse<T = any>(
  * @param text The string to parse as JSON5.
  * @param options Parse options.
  */
-export function parse<T = any>(text: string, options?: ParseOptions | null): T
+export function parse<T = any>(text: string, options?: ParseOptions | null): T;
 
 export type StringifyOptions = {
-    replacer?:
-        | ((this: any, key: string, value: any) => any)
-        | (string | number)[]
-        | null
-    space?: string | number | null
-    quote?: "'" | '"' | null
-}
+  replacer?:
+    ((this: any, key: string, value: any) => any) | (string | number)[] | null;
+  space?: string | number | null;
+  quote?: "'" | '"' | null;
+};
 
 /**
  * Converts a JavaScript value to a JSON5 string.
@@ -49,23 +47,21 @@ export type StringifyOptions = {
  * @param space The number of spaces (capped at 10) or the string used to indent.
  */
 export function stringify(
-    value: any,
-    replacer?:
-        | ((this: any, key: string, value: any) => any)
-        | (string | number)[]
-        | null,
-    space?: string | number | null,
-): string
+  value: any,
+  replacer?:
+    ((this: any, key: string, value: any) => any) | (string | number)[] | null,
+  space?: string | number | null,
+): string;
 /**
  * Converts a JavaScript value to a JSON5 string.
  * @param value The value to convert to a JSON5 string.
  * @param options An object with replacer, space, and quote options.
  */
-export function stringify(value: any, options?: StringifyOptions): string
+export function stringify(value: any, options?: StringifyOptions): string;
 
 declare const JSON5: {
-    parse: typeof parse
-    stringify: typeof stringify
-}
+  parse: typeof parse;
+  stringify: typeof stringify;
+};
 
-export default JSON5
+export default JSON5;

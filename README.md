@@ -157,7 +157,10 @@ JSON5.parse(text, options)
 #### Parameters
 - `text`: The string to parse as JSON5.
 - `reviver`: If a function, this prescribes how the value originally produced by
-  parsing is transformed, before being returned.
+  parsing is transformed, before being returned. The reviver is called with the
+  key, the value, and a context object. For primitive values that the reviver
+  has not modified, `context.source` is the value's source text. Objects and
+  arrays always get an empty context.
 - `options`: An object with the following properties:
   - `bigint`: If `true`, integer literals (decimal or hexadecimal, without a
     fraction or exponent) outside the safe integer range

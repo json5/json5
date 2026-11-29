@@ -44,6 +44,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - `package.json5` is included in the npm package.
 - `parse` accepts an options object with a `bigint` option that returns integer
   literals outside the safe integer range as BigInts. ([#292])
+- The reviver passed to `parse` receives a context argument with the source
+  text of primitive values, matching `JSON.parse`. ([#185], [#361], [#386])
 
 ### Fixes
 
@@ -392,6 +394,7 @@ parser for the regular JSON format.
 [#154]: https://github.com/json5/json5/issues/154
 [#181]: https://github.com/json5/json5/issues/181
 [#182]: https://github.com/json5/json5/issues/182
+[#185]: https://github.com/json5/json5/issues/185
 [#187]: https://github.com/json5/json5/issues/187
 [#192]: https://github.com/json5/json5/issues/192
 [#196]: https://github.com/json5/json5/issues/196
@@ -409,6 +412,7 @@ parser for the regular JSON format.
 [#295]: https://github.com/json5/json5/issues/295
 [#299]: https://github.com/json5/json5/issues/299
 [#348]: https://github.com/json5/json5/issues/348
+[#361]: https://github.com/json5/json5/pull/361
 [#370]: https://github.com/json5/json5/pull/370
 [#371]: https://github.com/json5/json5/pull/371
 [#372]: https://github.com/json5/json5/pull/372
@@ -423,6 +427,7 @@ parser for the regular JSON format.
 [#382]: https://github.com/json5/json5/pull/382
 [#383]: https://github.com/json5/json5/pull/383
 [#384]: https://github.com/json5/json5/pull/384
+[#386]: https://github.com/json5/json5/pull/386
 [#387]: https://github.com/json5/json5/pull/387
 [#388]: https://github.com/json5/json5/pull/388
 [#389]: https://github.com/json5/json5/pull/389

@@ -1,3 +1,7 @@
+export interface ReviverContext {
+    source?: string;
+}
+
 export type ParseOptions = {
     /**
      * When true, integer literals (decimal or hexadecimal, without a fraction or
@@ -19,7 +23,7 @@ export type ParseOptions = {
  */
 export function parse<T = any>(
     text: string,
-    reviver?: ((this: any, key: string, value: any) => any) | null,
+    reviver?: ((this: any, key: string, value: any, context: ReviverContext) => any) | null,
     options?: ParseOptions | null,
 ): T
 

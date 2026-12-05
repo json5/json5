@@ -236,6 +236,30 @@ test('stringify: calls toJSON5 instead of toJSON if both are defined', () => {
     assert.strictEqual(JSON5.stringify(new C()), '{a:2,b:2}')
 })
 
+test('stringify: calls toJSON5 and toJSON only on objects and BigInts', () => {
+    for (const method of ['toJSON', 'toJSON5']) {
+        const types = [Number, String, Boolean, Symbol, BigInt]
+        const fn = Object.assign(() => {}, {[method] (key) { return `fn:${key}` }})
+        try {
+            for (const type of types) {
+                Object.defineProperty(type.prototype, method, {
+                    value (key) { return `${type.name}:${key}` },
+                    configurable: true,
+                })
+            }
+
+            assert.strictEqual(
+                JSON5.stringify({n: 1, s: 'a', b: true, y: Symbol('y'), i: 1n, f: fn}),
+                "{n:1,s:'a',b:true,i:'BigInt:i',f:'fn:f'}"
+            )
+        } finally {
+            for (const type of types) {
+                delete type.prototype[method]
+            }
+        }
+    }
+})
+
 test('stringify: throws on circular objects', () => {
     let a = {}
     a.a = a

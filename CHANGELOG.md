@@ -77,6 +77,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Parse errors on a line terminator are reported on the line it ends instead of
   at column 0 of the next line, and `\r`, `U+2028`, and `U+2029` count as line
   terminators in error positions, with `\r\n` counted once. ([#410], [#411])
+- The CLI prints the error message and exits with status 1 when it cannot read
+  the input file or write the output file, instead of crashing with an
+  unhandled `'error'` event.
 
 ### Performance
 

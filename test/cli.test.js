@@ -146,3 +146,20 @@ test('CLI: is backward compatible with v0.5.1 with --convert', () => {
         cleanup(testJson)
     }
 })
+
+test('CLI: reports an unreadable input file instead of crashing', () => {
+    const {stderr, status} = run([path.join(os.tmpdir(), 'json5-cli-missing', 'in.json5')])
+    assert.strictEqual(status, 1)
+    assert.match(stderr, /ENOENT/)
+    assert.doesNotMatch(stderr, /Unhandled 'error' event/)
+})
+
+test('CLI: reports an unwritable output file instead of crashing', () => {
+    const {stderr, status} = run(
+        ['-o', path.join(os.tmpdir(), 'json5-cli-missing', 'out.json')],
+        '{a:1}'
+    )
+    assert.strictEqual(status, 1)
+    assert.match(stderr, /ENOENT/)
+    assert.doesNotMatch(stderr, /Unhandled 'error' event/)
+})

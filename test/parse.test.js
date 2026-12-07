@@ -1,6 +1,23 @@
 import {test} from 'node:test'
 import assert from 'node:assert'
+import {spawnSync} from 'node:child_process'
 import * as JSON5 from '../lib/index.js'
+
+test('parse: releases the last parsed object after returning', () => {
+    // Run with explicit GC in a fresh process. A WeakRef keeps its target alive
+    // until the end of the current job, so collect on the next turn.
+    const result = spawnSync(process.execPath, ['--expose-gc', '--input-type=module', '-e', `
+        import assert from 'node:assert'
+        import {parse} from './lib/index.js'
+
+        const ref = new WeakRef(parse('{items: [1, 2, 3]}'))
+        setImmediate(() => {
+            global.gc()
+            assert.strictEqual(ref.deref(), undefined)
+        })
+    `], {cwd: new URL('../', import.meta.url), encoding: 'utf8'})
+    assert.strictEqual(result.status, 0, result.stderr)
+})
 
 test('parse: parses empty objects', () => {
     assert.deepStrictEqual(JSON5.parse('{}'), {})

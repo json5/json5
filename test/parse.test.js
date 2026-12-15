@@ -338,6 +338,19 @@ test('parse(text, reviver): deletes array values', () => {
     )
 })
 
+test('parse(text, reviver): ignores array elements added by the reviver', () => {
+    function revive (parse) {
+        return parse('[1]', function (k, v) {
+            if (k === '0') this.push(10)
+            return typeof v === 'number' ? v * 2 : v
+        })
+    }
+
+    const expected = revive(JSON.parse)
+    assert.deepStrictEqual(revive(JSON5.parse), expected)
+    assert.deepStrictEqual(expected, [2, 10])
+})
+
 test('parse(text, reviver): modifies the root value', () => {
     assert.strictEqual(
         JSON5.parse('1', (k, v) => (k === '') ? 'revived' : v),

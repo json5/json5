@@ -78,6 +78,59 @@ test('stringify: stringifies nested arrays', () => {
     assert.strictEqual(JSON5.stringify([1, [2, 3]]), '[1,[2,3]]')
 })
 
+test('stringify: converts array proxy lengths', () => {
+    for (const [length, expected] of [
+        [undefined, '[]'],
+        [NaN, '[]'],
+        [-2, '[]'],
+        [-0, '[]'],
+        [1.9, '[10]'],
+        ['2.9', '[10,20]'],
+    ]) {
+        const value = new Proxy([10, 20, 30], {
+            get (target, key, receiver) {
+                return key === 'length' ? length : Reflect.get(target, key, receiver)
+            },
+        })
+        assert.strictEqual(JSON5.stringify(value), expected, String(length))
+    }
+})
+
+test('stringify: converts an array length once before reading its elements', () => {
+    const events = []
+    const length = {
+        valueOf () {
+            events.push('convert length')
+            return 1.9
+        },
+    }
+    const value = new Proxy([10, 20, 30], {
+        get (target, key, receiver) {
+            if (key === 'length') {
+                events.push('read length')
+                return length
+            }
+            if (key === '0' || key === '1' || key === '2') {
+                events.push(key)
+            }
+            return Reflect.get(target, key, receiver)
+        },
+    })
+    assert.strictEqual(JSON5.stringify(value), '[10]')
+    assert.deepStrictEqual(events, ['read length', 'convert length', '0'])
+})
+
+test('stringify: rejects BigInt and Symbol array proxy lengths', () => {
+    for (const length of [1n, Symbol('length')]) {
+        const value = new Proxy([10], {
+            get (target, key, receiver) {
+                return key === 'length' ? length : Reflect.get(target, key, receiver)
+            },
+        })
+        assert.throws(() => JSON5.stringify(value), TypeError)
+    }
+})
+
 test('stringify: stringifies nulls', () => {
     assert.strictEqual(JSON5.stringify(null), 'null')
 })

@@ -18,6 +18,18 @@ const f: string = stringify({a: 1, b: 2}, ['a'])
 const opts: StringifyOptions = {space: 2, quote: '"'}
 const g: string = stringify({a: 1}, opts)
 
+const keys = ['a', 1] as const
+stringify({a: 1, b: 2}, keys)
+JSON5.stringify({a: 1, b: 2}, {replacer: keys})
+// @ts-expect-error Property names must be strings or numbers.
+stringify({}, [true] as const)
+
+// Existing options objects still allow callers to build a mutable list.
+const mutable: StringifyOptions = {replacer: ['a']}
+if (mutable.replacer && typeof mutable.replacer !== 'function') {
+    mutable.replacer.push('b')
+}
+
 // parse options, with and without a reviver
 const parseOpts: ParseOptions = {bigint: true}
 const h = parse('12345678901234567890', parseOpts)

@@ -12,4 +12,8 @@ const f: string = JSON5.stringify({a: 1, b: 2}, ['a'])
 const opts: JSON5.StringifyOptions = {space: 2, quote: '"'}
 const g: string = JSON5.stringify({a: 1}, opts)
 
+const keys = Object.freeze(['a', 1])
+JSON5.stringify({a: 1}, {space: 2, replacer: keys})
+JSON5.stringify({}, {replacer: (key, value) => value})
+
 void [a, b, e, f, g]

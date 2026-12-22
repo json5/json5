@@ -52,7 +52,7 @@ export function stringify(
     value: any,
     replacer?:
         | ((this: any, key: string, value: any) => any)
-        | (string | number)[]
+        | readonly (string | number)[]
         | null,
     space?: string | number | null,
 ): string
@@ -61,7 +61,12 @@ export function stringify(
  * @param value The value to convert to a JSON5 string.
  * @param options An object with replacer, space, and quote options.
  */
-export function stringify(value: any, options?: StringifyOptions): string
+export function stringify(
+    value: any,
+    options?: StringifyOptions | (Omit<StringifyOptions, 'replacer'> & {
+        replacer: readonly (string | number)[]
+    }),
+): string
 
 declare const JSON5: {
     parse: typeof parse

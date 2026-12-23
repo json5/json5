@@ -327,6 +327,14 @@ test('stringify(value, replacer): accepts String and Number objects when an arra
     )
 })
 
+test('stringify(value, replacer): keeps the first occurrence of each converted key', () => {
+    const keys = ['b', 3, 'a', new String('b'), '3', new Number(3)]
+    assert.strictEqual(
+        JSON5.stringify({a: 1, b: 2, 3: 3}, keys),
+        "{b:2,'3':3,a:1}"
+    )
+})
+
 test('stringify(value, replacer): reads replacer arrays by index, not with the iterator', () => {
     const keys = ['a']
     keys[Symbol.iterator] = function * () { yield 'b' }

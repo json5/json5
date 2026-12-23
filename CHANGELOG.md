@@ -30,6 +30,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Features
 
+- `stringify` deduplicates keys in large replacer arrays without repeatedly
+  scanning the list of keys already collected.
 - A wider range of unquoted property names are supported due to upgrading from
   Unicode 10 to 18. ([#374])
 - The parser compares code points instead of strings. ([#380])

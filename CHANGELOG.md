@@ -47,6 +47,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixes
 
+- `npm test` now measures coverage of the files in `lib` on Windows. The
+  default npm shell previously passed literal single quotes to Node, so the
+  coverage report could show 100% without listing any files.
 - `parse` visits an object's original own keys when a reviver deletes properties,
   matching `JSON.parse`.
 - `stringify` reads `toJSON5` and `toJSON` once before calling them,

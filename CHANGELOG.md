@@ -10,6 +10,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### BREAKING CHANGES
 
+- Both TypeScript overloads of `stringify` now return `string | undefined`,
+  matching the existing runtime behavior when the root value is omitted.
 - Node.js v22.12 and later is supported. Support for older versions of Node.js
   has been dropped. ([#370], [#379])
 - `stringify` throws an error when serializing a BigInt instead of silently

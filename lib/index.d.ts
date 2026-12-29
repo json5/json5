@@ -47,6 +47,7 @@ export type StringifyOptions = {
  * @param replacer A function that alters the behavior of the stringification
  * process, or an array of allowlisted property names.
  * @param space The number of spaces (capped at 10) or the string used to indent.
+ * @returns A JSON5 string, or undefined if the root value is omitted.
  */
 export function stringify(
     value: any,
@@ -55,13 +56,14 @@ export function stringify(
         | (string | number)[]
         | null,
     space?: string | number | null,
-): string
+): string | undefined
 /**
  * Converts a JavaScript value to a JSON5 string.
  * @param value The value to convert to a JSON5 string.
  * @param options An object with replacer, space, and quote options.
+ * @returns A JSON5 string, or undefined if the root value is omitted.
  */
-export function stringify(value: any, options?: StringifyOptions): string
+export function stringify(value: any, options?: StringifyOptions): string | undefined
 
 declare const JSON5: {
     parse: typeof parse

@@ -82,8 +82,12 @@ test('stringify: stringifies nulls', () => {
     assert.strictEqual(JSON5.stringify(null), 'null')
 })
 
-test('stringify: returns undefined for functions', () => {
+test('stringify: returns undefined for omitted root values', () => {
+    assert.strictEqual(JSON5.stringify(undefined), undefined)
     assert.strictEqual(JSON5.stringify(() => {}), undefined)
+    assert.strictEqual(JSON5.stringify(Symbol()), undefined)
+    assert.strictEqual(JSON5.stringify({a: 1}, () => undefined), undefined)
+    assert.strictEqual(JSON5.stringify({a: 1}, {replacer: () => undefined}), undefined)
 })
 
 test('stringify: ignores function properties', () => {

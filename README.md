@@ -207,7 +207,9 @@ JSON5.stringify(value, options)
     character that requires the least escaping is used.
 
 #### Return value
-A JSON5 string representing the value.
+A JSON5 string representing the value, or `undefined` if the root value is
+omitted. A top-level `undefined`, function, or symbol is omitted. A replacer
+function can also omit the root value by returning `undefined` for the empty key.
 
 ## CLI
 Since JSON is more widely used than JSON5, this package includes a CLI for
